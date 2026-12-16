@@ -519,17 +519,6 @@
 				status = "disabled";                /* enable/disable ADC key function (okay or disabled) */
 			};
 			
-			atc260x-irkeypad{
-				size = <28>;
-				user_code = <16448>;
-				protocol = <1>;
-				ir_ch = <1>;
-				wk_code= <77>;
-				period = <140>;
-				ir_code = <77 67 21 28 11 14 16 17 13 26 69 66 12 1 2 3 4 5 6 7 8 9 0 68 83 18 30 31>;
-				key_code = <116 113 115 114 103 108 105 106 353 172 139 158 14 2 3 4 5 6 7 8 9 10 11 175 139 52 165 163>;
-				compatible = "actions,atc2603c-irkeypad";
-			};
 
 			/*the cfg params must be read	in the first installed ko,
 			 now snd-soc-atv5302.ko is first installed.
@@ -753,87 +742,19 @@
 	i2c@b0174000 {
 		i2c_num = <1>;
 		clock-frequency = <400000>;
-		status = "okay";
+		status = "disabled";
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2c1_state_default>;
 			
-		ft5x06@38 {
-			compatible = "ft5x06";
-			reg = <0x38>;
-			tp_vcc = "ldo5";
-			reset_gpios = <&gpio 35 1>; /*GPIOB(3) 0: high, 1: low*/
-			max_points = <10>;
-			x_pixel = <1280>;
-			y_pixel = <800>;
-			x_revert_en = <0>;
-			y_revert_en = <0>;
-			xy_swap_en = <0>;
-			rotate_degree = <180>;  /* 0 90 180 270 */
-    		interrupt-parent = <&sirq>;
-    		interrupts =< 0 0x4 >; /*SIRQ0*/
-			vol_range = <3100000 3110000>;
-		};
-
-		gslX680@40 {
-			compatible = "gslX680";
-			reg = <0x40>;
-			tp_vcc = "ldo5";
-			reset_gpios = <&gpio 35 1>;/*GPIOB(3) 0: high, 1: low*/
-			x_pixel = <1280>;
-			y_pixel = <800>;
-			x_revert_en = <0>;
-			y_revert_en = <0>;
-			xy_swap_en = <1>;
-			rotate_degree = <90>;  /* 0 90 180 270 */
-    		interrupt-parent = <&sirq>;
-    		interrupts =< 0 0x4 >; /*SIRQ0*/
-			vol_range = <3100000 3110000>;
-		};
 	};
 
 	i2c@b0178000 {
 		i2c_num = <2>;
 		clock-frequency = <400000>;
-		status = "okay";
+		status = "disabled";
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2c2_state_default>;
-
-		bma222@18{
-			compatible = "bma222";
-			reg = <0x18>;
-			position = "-2";
-			calibration_table = <0 0 0>;
-		};
-
-		stk8313@22{		
-			compatible = "stk8313";
-			reg = <0x22>;
-			position = "1";
-			calibration_table = <0 0 0>;			
-		};
-
-		mc323x@4c{		
-			compatible = "mc323x";
-			reg = <0x4c>;
-			position = "-3";
-			calibration_table = <0 0 0>;			
-		};
-
-		mpu6515@68{
-			compatible = "owl-gyrosensor";
-			interrupt-parent = <&sirq>;
-			interrupts =< 1 0x4 >; /*SIRQ1*/
-			i2c_adapter_id = <2>;
-			MASTER_inv6515_position = "-1";
-			SECONDARY_ak8963c_position = "-2";
-		};
 		
-		mir3da@27{
-			compatible = "mir3da";
-			reg = <0x27>;
-			position = "-2";
-			calibration_table = <0 0 0>;
-		};
 	};
 
 	i2c@b017c000 {
@@ -984,13 +905,13 @@
 	usb@b0600000 {
 		vbus_otg_en_gpio = <&gpio 36 1>; /*GPIO B4*/
 		port0_host_plug_detect = <1>;
-		status = "okay";
+		status = "disabled";
 	};
 	
 	usb@b0700000 {
 		vbus_otg_en_gpio = <&gpio 36 1>; /*GPIO B4*/
 		port1_host_plug_detect = <1>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	usb@b0400000 {
@@ -1066,10 +987,8 @@
 	
 	framebuffer {
 		compatible = "actions,framebuffer";
-
-		/*never creat platform device*/
-		status = "disabled";
-		};
+		def_display = "hdmi";
+	};
 
 		ovl_boot {
 			usage = "boot";
@@ -1188,56 +1107,13 @@
 		no_bind_usb_port;
 	};
 
-	gsensor_detect {
-	  compatible = "owl-gsensor-detect";
-		i2c_adapter_id = <2>;
-	  gsensor_detect_list {
-			compatible = "gsensor_detect_list";
-      afa750 =  <0>;
-      bma220 =  <0>;
-      bma222 =  <1>;
-      bma250 =  <0>;
-      dmard10 = <0>;
-      kxtj9 =   <0>;
-      lis3dh =  <0>;
-      mc3210 =  <0>;
-      mc3230 =  <0>;
-      mc3232 =  <1>;
-      mc3236 =  <1>;
-      mma7660 = <0>;
-      mma8452 = <0>;
-      stk8312 = <0>;
-      stk8313 = <1>;
-	  };
-	};
-
-	ctp_detect {
-		compatible = "owl-ctp-detect";
-		i2c_adapter_id = <1>;
-		tp_vcc = "ldo5";
-		reset_gpios = <&gpio 35 1>;    /*GPIOB(3) 0: high, 1: low*/
-		interrupt-parent = <&sirq>;
-		interrupts =< 0 0x4 >; /*SIRQ0*/
-		vol_range = <3100000 3110000>;
-
-		ctp_detect_list {
-			compatible = "ctp_detect_list";
-			ICN83XX =  <0>;
-			GSLX6X0 =  <1>;
-			FT52-406 = <0>;
-			FT5606 =   <0>;
-			GT813 =    <0>;
-			AW5206 =   <0>;
-			AW5209 =   <0>;
-			CT36X =    <0>;
-			HL3X06 =   <0>;
-			ILITEK =   <0>;
-			ili2672 =  <0>;
-			ft5x06 =   <0>;
-			MT395 =    <0>;
-			NT1100X =  <0>;
-			SSD254X =  <0>;
-	   };
+	leds {
+		compatible = "gpio-leds";
+		power {
+			label = "green:power";
+			gpios = <&atc260x_sgpio 4 0>;
+			default-state = "on";
+		};
 	};
    
 	gpu@b0300000 {
