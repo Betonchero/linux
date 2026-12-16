@@ -820,7 +820,7 @@
 		clock-source = "NANDPLL";
 		pinctrl-names = "default";
 		pinctrl-0 = <&nand_state_default>;
-		status = "okay";
+		status = "disabled";
 		reset_protect {
 			interrupt-parent = <&sirq>;
 			interrupts =< 0 0x4 >; /*SIRQ0*/
@@ -888,7 +888,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&mmc2_state_default>;
 		card_type = "emmc";  /* only: "memory", "wifi", or "emmc" */
-		status = "disable";
+		status = "disabled";
 	};
 	
 	usb@b02b8000 {
@@ -1004,51 +1004,7 @@
 	};
 
 	dsi: dsi@b0220000 {
-		pinctrl-names = "default";
-		pinctrl-0 = <&dsi_state_default>;
-		dsi_power_gpios = <&gpio 126 1>;    /*hr280ac GPIOD30*/
-		//dsi_reset_gpios = <&gpio 119 0>;    /*S500 GPIOD19*/	
-		port_type = "dsi";	 
-		data_width = <1>;
-		videomode-0 = <&dsi_mode>;
-		hw-set = <&dsi_reg>;
-
-		dsi_reg:val{													
-				dsi_ctrl =< 0x1340>;
-				dsi_size = <0x3200000>;
-				dsi_color = <0xff0000>;
-				dsi_rgbht0 = <0x7878>;
-				dsi_rgbht1 = <0x3e8>;
-				dsi_rgbvt0 = <0x1f0c32c>;
-				dsi_rgbvt1 =<0xa>;
-				dsi_pack_cfg = <0x0>;
-				dsi_pack_header =<0xf00>;
-				dsi_vedio_cfg = <0x30c>;
-				dsi_phy_t0 = <0xa5a>;
-				dsi_phy_t1 =<0x1b12>;
-				dsi_phy_t2 = <0x2f05>;
-				dsi_phy_ctrl = <0xfc94>;
-				dsi_pin_map = <0x688>;
-				cmu_dsipll_clk = <0x12601>;
-
-
-		};
-		
-		dsi_mode:mode@800x1280p60 {
-			refresh = <60>;
-			xres = <1280>;
-			yres = <800>;
-			/*in pico second, 0.000 000 000 001s*/
-			pixclock = <15000>;
-			left_margin = <10>;
-			right_margin = <10>;
-			upper_margin = <3>;
-			lower_margin = <3>;
-			hsync_len = <30>;
-			vsync_len = <6>;
-			/*0: FB_VMODE_NONINTERLACED, 1:FB_VMODE_INTERLACED*/
-			vmode = <0>;
-		};
+		status = "disabled";
 	};
 
 	hdmi:hdmi@b02c0000{
@@ -1084,6 +1040,7 @@
 	};
 
 	backlight {
+		status = "disabled";
 		/*1.pwm num; 2. period in ns; */
 		/*3.plarity, 0: high active, 1: low active*/
 		backlight_en_gpios = <&gpio 128 0>; /*bubble gum GPIOE0*/ 
