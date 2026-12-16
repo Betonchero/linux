@@ -569,7 +569,9 @@ static void get_mac_address_by_chip(unsigned char input[MBEDTLS_DES_KEY_SIZE],ch
 	return;
 }
 
+#ifdef CONFIG_MISC_INFO
 extern int read_mi_item(char *name, void *buf, unsigned int count);
+#endif
 
 /*
 * get_def_mac_addr:get the mac address,the priority as following:
@@ -616,11 +618,13 @@ static const char *get_def_mac_addr(struct platform_device *pdev)
         }
         filp_close(filp, current->files);
     }*/
+#ifdef CONFIG_MISC_INFO
     ret = read_mi_item("ETHMAC",def_mac,20);
     if(ret > 0){
         parse_mac_address(def_mac, ret);
         return g_default_mac_addr;
     }
+#endif
 
     ret = of_property_read_string(np, "random-mac-address", &str);
     if (ret) {

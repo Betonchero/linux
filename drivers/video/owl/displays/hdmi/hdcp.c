@@ -458,14 +458,18 @@ int c2ln14(unsigned char *num, char *a) {
 }
 
 
+#ifdef CONFIG_MISC_INFO
 extern int read_mi_item(char *name, void *buf, unsigned int count);
+#endif
 
 int hdcp_read_key(void)
 {
     int array, col, index;
     int num = 0;
     int i = 0;
+#ifdef CONFIG_MISC_INFO
 	int ret;
+#endif
     unsigned char key[308];
     unsigned char sha1_verify[20];
     unsigned char sha1_result[20];
@@ -474,12 +478,16 @@ int hdcp_read_key(void)
 	return 0;
 #endif		
 
+#ifdef CONFIG_MISC_INFO
     ret =  read_mi_item("HDCP", key, sizeof(key));
     if (ret < 0) {
         DEBUG_ERR("failed to read hdcp key from secure storage\n");
 		return ret;
     }
 	printk("hdcp key cnt %d\n", ret);
+#else
+    return -ENODEV;
+#endif
 
     for (i =1; i < sizeof(aksv); i++) {
         aksv[i] = key[i -1];
